@@ -1,65 +1,82 @@
-# SonoUtils
+# Sono-Charts
 
-This program launches a bunch of utilities for the game Sonolus.
+Sono-Charts is a lightweight launcher and updater for Sonolus chart editors. It is part of the [Sono-Suite](https://github.com/Sono-Suite) ecosystem and can also be used independently.
 
-> [!NOTE]
-> All applets are downloaded on the fly for first run.
->
-> These applets do not auto update. You need to manually update everything.
->
-> All assets are made by myself.
+Rather than bundling editors, Sono-Charts downloads their release packages when needed, installs them in separate folders, and launches them through a single menu.
 
-SonoUtils contains:
-- Sono-Overlay
-- Sono-Server
-- Sekai-Overlay
-- Sono-AviUtl
-- YT-DLP
+## Supported Editors
 
-All in one program!
+- **MikuMikuWorld (MMW)** — Windows x86-64. Downloaded from the [Sono-Suite MikuMikuWorld archive](https://github.com/Sono-Suite/MikuMikuWorld-Archive).
+- **Supernova** — Windows x86-64 and Linux x86-64, subject to compatible upstream releases. Downloaded from [Purplaxo/SupernovaEditor](https://github.com/Purplaxo/SupernovaEditor).
 
-## Workflow
+Both editors are independent applications with their own development teams and licenses.
 
-This tool is intended to be used in this workflow:
-- Open SonoUtils
-- Download a .mp3 from YouTube
-- Make a chart using chart editor of choice
-- Open the custom server and configure it according to the console-based GUI
-- Start the server and record a white / black BG gameplay (needed for Sono-Overlay)
-- Shut down the custom server and then swap to Sono-Overlay
-- Download the .mp4 file
-- Use Sono-Overlay to get the overlay using the server (launched in background)
-- If missing requirements: Use Sono-Aviutl (downloads all necessary requirements)
-- Use AviUtl2 to edit your video
+## Getting Started
 
-This tool should speed up testing by orders of magnitude!
+1. Download Sono-Charts from the [releases page](https://github.com/Sono-Suite/Sono-ChartEditor/releases).
+2. Launch `sono-charts.exe` on Windows, or run the Node.js source on a supported platform.
+3. Select **Miku Miku World** or **Supernova** from the menu.
+4. Sono-Charts checks for an installed copy, downloads a compatible release when necessary, and launches the selected editor.
 
-## Terms of Use
+Use **Update All Subsystems** to force an update check for every supported editor.
 
-1. **(REQUIRED)** You must make this text visible in the video description or video itself.
+## Automatic Updates
 
-**EN**
-```
-Sono-Utils:
-- Made by Nexint (https://nexint.ca/)
-- Depends on other projects
-- https://github.com/Sono-Suite/Sono-Utils
+Sono-Charts manages its downloaded applications automatically.
+
+- Editors are installed on demand.
+- Installed editors are checked for updates when launched, with a 24-hour interval between automatic checks.
+- The **Update All Subsystems** option forces update checks.
+- Supernova release history is searched for compatible desktop builds when the newest release does not include one.
+- Downloads use HTTPS and verify release-provided SHA-256 digests when available.
+- Updates are staged before installation, with backups and rollback attempts if installation fails.
+- Local update information is stored in `.sono-charts-versions.json`.
+
+Each editor is installed separately, allowing one editor to be updated without reinstalling the others.
+
+An upstream release must contain a compatible executable for the selected platform.
+
+## Running From Source
+
+Sono-Charts is written in JavaScript and runs using Node.js.
+
+```bash
+node index.js
 ```
 
-2. This tool **should not be used for malicious purposes** (such as, but not limited to: spreading misinformation on social media).
-3. The author **assumes no responsibility whatsoever** for any issues or disadvantages arising from the use of this tool. This tool is provided AS IS, with no warranties.
-4. (NEW) You are not to use this tool on other people's charts, unless you have express permission from said person.
+To build the Windows executable using the included build script:
 
-## Legal:
-The included ProSeka Faithful UI is governed under my [Nexint TOS](https://nexint.ca/tos). The wrapper (this utility) is under the Apache 2.0, but other utilities are under varying licenses. Consult the utilities in question if you want to modify them.
+```bash
+npm install
+npm run build
+```
 
-This program remains compliant by ensuring that this program does not rely on AGPL code. This code is mere aggregation of AGPL code.
+The build script uses Node.js's `--build-sea` feature, so a compatible Node.js version is required.
 
-To show this, Sono-Overlay is downloaded on the fly when the user runs the program, and is NOT bundled into the program.
+## Licensing
 
-Please check the [Nexint TOS](https://nexint.ca/tos) when using this tool with ProSeka Faithful!
+The Sono-Charts launcher is licensed under the [Apache License 2.0](LICENSE).
 
-### AI Disclosure:
-Some parts of SonoUtils were coded with AI.
+MikuMikuWorld and Supernova are independent third-party projects and retain their own licenses, copyrights, and attribution requirements.
 
-I've made sure to independantly tweak and test nearly everything this program outputs.
+Downloading or launching them through Sono-Charts does not change those terms.
+
+The launcher is provided **AS IS**, without warranty, subject to the terms of its license.
+
+Users remain responsible for obtaining any necessary permissions when using or distributing third-party charts, audio, video, game assets, and other materials.
+
+## AI Disclosure
+
+Sono-Charts was developed with AI-assisted coding tools.
+
+AI assistance was used during software development, but the project remains under human direction and maintenance.
+
+AI-generated or AI-assisted code is not guaranteed to be correct. Bugs and compatibility problems can be reported through the repository's [issue tracker](https://github.com/Sono-Suite/Sono-ChartEditor/issues).
+
+## Credits
+
+- **Nexint** — Sono-Charts launcher and integration.
+- **MikuMikuWorld contributors** — Original MikuMikuWorld editor.
+- **Supernova contributors** — Supernova editor.
+
+For the broader Sonolus utility ecosystem, see [Sono-Utils](https://github.com/Sono-Suite/Sono-Utils).
